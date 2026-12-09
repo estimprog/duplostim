@@ -7,6 +7,7 @@ export const vehicles = {
   id: 'vehicles',
   color: '#3fa7ff',
   soft: '#dff1ff',
+  back: ['#1d4ed8', '#2563eb', '#38bdf8'],
   items: [
     it(
       'car',

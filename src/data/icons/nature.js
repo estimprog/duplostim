@@ -7,6 +7,7 @@ export const nature = {
   id: 'nature',
   color: '#3fbf7f',
   soft: '#e2f6e6',
+  back: ['#166534', '#15803d', '#34d399'],
   items: [
     it(
       'tree',

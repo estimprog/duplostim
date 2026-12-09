@@ -39,7 +39,7 @@ export function renderLevels(ctx, root) {
               style="--level-color:${category.color};--level-soft:${category.soft};--level-index:${level.id}">
             <span class="level-tile-top">
               <span class="level-number">${level.id}</span>
-              ${unlocked ? '' : `<span class="level-lock">${icon('lock', { size: 19 })}</span>`}
+              ${unlocked ? `<span class="level-theme-mark" aria-hidden="true">${category.items[0]?.svg ?? ''}</span>` : `<span class="level-lock">${icon('lock', { size: 19 })}</span>`}
             </span>
             <span class="level-tile-bottom">
               ${unlocked ? starRow(starCount, { size: 16 }) : `<span class="level-locked-text">${escapeHtml(i18n.t('levels.locked'))}</span>`}

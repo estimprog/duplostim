@@ -99,6 +99,10 @@ export function renderGame(ctx, root, params = {}) {
 
   boardElement.style.setProperty('--rows', rows);
   boardElement.style.setProperty('--cols', cols);
+  const backColors = category?.back ?? ['#8b6bff', '#ff6f91', '#ff9f43'];
+  boardElement.style.setProperty('--back-a', backColors[0]);
+  boardElement.style.setProperty('--back-b', backColors[1]);
+  boardElement.style.setProperty('--back-c', backColors[2]);
   boardElement.innerHTML = board.cards
     .map((card, index) => {
       const front =

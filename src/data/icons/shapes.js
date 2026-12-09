@@ -10,6 +10,7 @@ export const shapes = {
   id: 'shapes',
   color: '#ff5d8f',
   soft: '#f4edff',
+  back: ['#9d174d', '#db2777', '#8b5cf6'],
   items: [
     it(
       'circle-red',

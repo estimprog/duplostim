@@ -7,6 +7,7 @@ export const animals = {
   id: 'animals',
   color: '#ff8a3d',
   soft: '#ffe1cc',
+  back: ['#b83b1f', '#e85d2a', '#ff9f43'],
   items: [
     it(
       'dog',

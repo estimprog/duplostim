@@ -7,6 +7,7 @@ export const food = {
   id: 'food',
   color: '#ffb703',
   soft: '#fff0d2',
+  back: ['#b45309', '#d97706', '#fbbf24'],
   items: [
     it(
       'apple',

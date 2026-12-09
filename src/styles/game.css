@@ -173,7 +173,7 @@
   border: clamp(1px, 0.22vw, 2.5px) solid rgba(255, 255, 255, 0.55);
   background:
     radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.28), transparent 28%),
-    linear-gradient(145deg, #8b6bff 0%, #ff6f91 58%, #ff9f43 100%);
+    linear-gradient(145deg, var(--back-a, #8b6bff) 0%, var(--back-b, #ff6f91) 58%, var(--back-c, #ff9f43) 100%);
   box-shadow:
     inset 0 0 0 2px rgba(255, 255, 255, 0.12),
     0 2px 0 rgba(67, 34, 72, 0.18),

@@ -7,6 +7,7 @@ export const space = {
   id: 'space',
   color: '#8b6bff',
   soft: '#e9e5ff',
+  back: ['#4c1d95', '#7c3aed', '#ec4899'],
   items: [
     it(
       'sun',

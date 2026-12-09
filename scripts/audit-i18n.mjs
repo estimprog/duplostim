@@ -26,6 +26,9 @@ let illustrationCount = 0;
 for (const category of CATEGORIES) {
   illustrationCount += category.items.length;
   if (category.items.length < 18) errors.push(`categories.${category.id}: only ${category.items.length} illustrations`);
+  if (!Array.isArray(category.back) || category.back.length !== 3) {
+    errors.push(`categories.${category.id}: expected 3 card-back colors`);
+  }
   const ids = new Set(category.items.map((item) => item.id));
   if (ids.size !== category.items.length) errors.push(`categories.${category.id}: duplicate illustration ids`);
   for (const item of category.items) {
@@ -49,6 +52,17 @@ for (const [index, level] of LEVELS.entries()) {
 for (const size of BOARD_SIZES) {
   if ((size.rows * size.cols) % 2 !== 0) errors.push(`board size ${size.rows}x${size.cols} has an odd cell count`);
   if (size.rows > 6 || size.cols > 6) errors.push(`board size ${size.rows}x${size.cols} exceeds 6x6`);
+}
+
+const themeCounts = Object.fromEntries(CATEGORIES.map((category) => [category.id, 0]));
+for (const [index, level] of LEVELS.entries()) {
+  themeCounts[level.categoryId] = (themeCounts[level.categoryId] ?? 0) + 1;
+  if (index > 0 && LEVELS[index - 1].categoryId === level.categoryId) {
+    errors.push(`levels: repeated theme at levels ${LEVELS[index - 1].id} and ${level.id}`);
+  }
+}
+for (const [theme, count] of Object.entries(themeCounts)) {
+  if (count !== 5) errors.push(`levels: theme ${theme} appears ${count} times instead of 5`);
 }
 
 const manifest = JSON.parse(await readFile(path.join(root, 'public/manifest.json'), 'utf8'));
