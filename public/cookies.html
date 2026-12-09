@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff5d8f" />
+  <meta name="robots" content="index,follow" />
+  <meta name="description" content="DuploStim! no usa cookies propias. Para funcionar guarda datos en localStorage, sessionStorage, IndexedDB y la caché del service worker. Los servicios de terceros pueden usar cookies cuando tú los activas." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <title>Cookies y almacenamiento local · DuploStim!</title>
+  <style>
+:root{color-scheme:light;--cream:#fff7e9;--paper:#fffdf8;--ink:#352a3d;--soft:#6f6378;--faint:#9b8fa3;--pink:#ff5d8f;--orange:#ff9f43;--teal:#5cc8a1;--line:rgba(53,42,61,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 12% 8%,#fff2c8 0,transparent 28%),radial-gradient(circle at 88% 12%,#dfe9ff 0,transparent 30%),var(--cream);color:var(--ink);font:16px/1.6 ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:#9b3f76;text-underline-offset:3px}
+.legal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:920px;margin:0 auto;padding:22px 20px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:900;text-decoration:none;font-size:18px;letter-spacing:-.03em}.brand img{width:34px;height:34px;border-radius:11px;box-shadow:0 4px 12px rgba(53,42,61,.14)}
+.home-link{font-size:13px;font-weight:800;text-decoration:none;background:#fff;border:1.5px solid var(--line);padding:8px 13px;border-radius:999px}
+.legal-nav{display:flex;gap:6px;flex-wrap:wrap;max-width:920px;margin:18px auto 0;padding:0 20px}.legal-nav a{font-size:12px;font-weight:800;text-decoration:none;color:var(--soft);background:rgba(255,255,255,.65);padding:6px 11px;border-radius:999px;border:1px solid var(--line)}.legal-nav a[aria-current=page]{background:var(--ink);color:#fff}
+main{max-width:920px;margin:18px auto 48px;padding:0 20px}
+.legal-card{background:var(--paper);border:2px solid rgba(255,255,255,.8);border-radius:28px;box-shadow:0 20px 60px rgba(53,42,61,.12);padding:clamp(20px,5vw,48px);overflow:hidden}
+.lang-switch{display:flex;gap:8px;margin-bottom:20px}.lang-switch a{font-size:12px;font-weight:900;text-decoration:none;padding:5px 10px;border-radius:999px;background:#fff2c8;color:#7a5600}.lang-switch a:nth-child(2){background:#e0f2ff;color:#135b8f}
+.legal-document{max-width:760px;margin:0 auto}.legal-document+.legal-document{margin-top:42px;padding-top:34px;border-top:2px dashed var(--line)}
+.legal-document-header h2{font-size:clamp(27px,5vw,42px);line-height:1.05;margin:0 0 8px;letter-spacing:-.045em}.legal-updated{color:var(--faint);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.legal-intro{color:var(--soft);font-size:17px;max-width:65ch}
+.legal-section{margin-top:27px}.legal-section h3{font-size:19px;line-height:1.2;margin:0 0 9px;letter-spacing:-.025em}.legal-section p,.legal-section li{color:#4f4358;font-size:15px}.legal-section ul{padding-left:22px}.legal-section li+li{margin-top:5px}
+.legal-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.legal-links a{font-size:12px;font-weight:800;text-decoration:none;background:#ece7ff;color:#5f42cc;padding:5px 10px;border-radius:999px}
+.legal-note{margin-top:10px;padding:11px 14px;border-radius:13px;background:#fff2c8;color:#6f4f00;font-size:13px}
+.legal-table-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#fff2c8;font-size:11px;text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}td:first-child{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
+.legal-footer{max-width:920px;margin:0 auto 40px;padding:0 20px;color:var(--faint);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:560px){.legal-header{padding-top:14px}main{padding:0 10px}.legal-card{border-radius:20px;padding:18px}.legal-section h3{font-size:17px}.legal-document-header h2{font-size:27px}}
+</style>
+</head>
+<body>
+  <header class="legal-header">
+    <a class="brand" href="./"><img src="./favicon.svg" alt="" />DuploStim!</a>
+    <a class="home-link" href="./">Volver al juego / Back to game</a>
+  </header>
+  <nav class="legal-nav" aria-label="Legal"><a href="./privacy.html" >Privacidad / Privacy</a><a href="./cookies.html" aria-current="page">Cookies / Cookies</a><a href="./terms.html" >Términos / Terms</a><a href="./legal.html" >Aviso legal / Legal notice</a></nav>
+  <main>
+    <article class="legal-card">
+      <div class="lang-switch"><a href="#es">Español</a><a href="#en">English</a></div>
+      <section id="es" lang="es"><article class="legal-document" lang="es">
+    <header class="legal-document-header">
+      <h2>Cookies y almacenamiento local</h2>
+      <p class="legal-updated">Última actualización: 9 de diciembre de 2026</p>
+      <p class="legal-intro">DuploStim! no usa cookies propias. Para funcionar guarda datos en localStorage, sessionStorage, IndexedDB y la caché del service worker. Los servicios de terceros pueden usar cookies cuando tú los activas.</p>
+    </header>
+    <section class="legal-section">
+        <h3>Almacenamiento esencial y de preferencias</h3>
+        <div class="legal-table-wrap"><table><thead><tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody><tr><td>duplostim.consent.v1</td><td>localStorage</td><td>Guardar tus preferencias de privacidad</td><td>12 meses</td></tr><tr><td>duplostim.locale.v1</td><td>localStorage</td><td>Recordar el idioma</td><td>Hasta borrarlo</td></tr><tr><td>duplostim.sound.v1</td><td>localStorage</td><td>Recordar si el sonido está activo</td><td>Hasta borrarlo</td></tr><tr><td>duplostim.progress.v1</td><td>localStorage</td><td>Progreso, estrellas y récords</td><td>Hasta borrarlo</td></tr><tr><td>duplostim.quick.v1</td><td>localStorage</td><td>Última colección y tablero elegidos</td><td>Hasta borrarlo</td></tr><tr><td>duplostim.cloud.lastBackup.v1</td><td>localStorage</td><td>Fecha de la última copia en Drive</td><td>Hasta borrarlo</td></tr><tr><td>duplostim.visits.v1</td><td>sessionStorage</td><td>Evitar pedir el contador más de una vez por sesión</td><td>Sesión del navegador</td></tr><tr><td>duplostim-db</td><td>IndexedDB</td><td>Mazos personalizados y fotos</td><td>Hasta borrarlo</td></tr><tr><td>duplostim-v*</td><td>Cache Storage</td><td>Archivos de la app para jugar offline</td><td>Hasta actualización o borrado</td></tr></tbody></table></div>
+      </section><section class="legal-section">
+        <h3>Servicios opcionales de terceros</h3>
+        <ul><li>Abacus (abacus.jasoncameron.dev): contador de visitas. Solo se contacta si aceptas la categoría de contador de visitas. La app no le envía tus mazos, tu progreso ni tus fotos.</li><li>Google Identity y Google Drive: solo cuando pulsas conectar. Google puede usar cookies de sesión y de cuenta para el proceso de inicio de sesión.</li><li>Google AdSense: si está configurado y aceptas anuncios, Google puede usar cookies e identificadores para mostrar anuncios y medir su rendimiento. Los anuncios solo se cargan en pantallas de transición.</li><li>GitHub Pages: el alojamiento puede usar registros técnicos del servidor, pero DuploStim! no instala cookies de GitHub.</li></ul><div class="legal-links"><a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">Cómo usa Google las cookies ↗</a><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Configuración de anuncios de Google ↗</a></div>
+      </section><section class="legal-section">
+        <h3>Cómo cambiar o retirar tu elección</h3>
+        <p>Puedes abrir «Información legal» desde el pie de la pantalla de inicio y pulsar «Cambiar preferencias de cookies». También puedes borrar los datos del sitio desde la configuración de tu navegador.</p><p>Si borras los datos del sitio, perderás el progreso y los mazos guardados en ese dispositivo, salvo que tengas una copia de seguridad en Google Drive.</p>
+      </section><section class="legal-section">
+        <h3>Cambios</h3>
+        <p>Última actualización: 2026-12-09. Si se añade un nuevo servicio o una nueva categoría de almacenamiento, se actualizará esta política y se pedirá consentimiento cuando sea necesario.</p>
+      </section>
+  </article></section>
+      <section id="en" lang="en"><article class="legal-document" lang="en">
+    <header class="legal-document-header">
+      <h2>Cookies and local storage</h2>
+      <p class="legal-updated">Last updated: December 9, 2026</p>
+      <p class="legal-intro">DuploStim! does not set its own cookies. To work, it stores data in localStorage, sessionStorage, IndexedDB and the service worker cache. Third-party services may use cookies when you activate them.</p>
+    </header>
+    <section class="legal-section">
+        <h3>Essential and preference storage</h3>
+        <div class="legal-table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr></thead><tbody><tr><td>duplostim.consent.v1</td><td>localStorage</td><td>Store your privacy choices</td><td>12 months</td></tr><tr><td>duplostim.locale.v1</td><td>localStorage</td><td>Remember the language</td><td>Until deleted</td></tr><tr><td>duplostim.sound.v1</td><td>localStorage</td><td>Remember whether sound is on</td><td>Until deleted</td></tr><tr><td>duplostim.progress.v1</td><td>localStorage</td><td>Progress, stars and best scores</td><td>Until deleted</td></tr><tr><td>duplostim.quick.v1</td><td>localStorage</td><td>Last collection and board chosen</td><td>Until deleted</td></tr><tr><td>duplostim.cloud.lastBackup.v1</td><td>localStorage</td><td>Date of the last Drive backup</td><td>Until deleted</td></tr><tr><td>duplostim.visits.v1</td><td>sessionStorage</td><td>Avoid requesting the counter more than once per session</td><td>Browser session</td></tr><tr><td>duplostim-db</td><td>IndexedDB</td><td>Custom decks and photos</td><td>Until deleted</td></tr><tr><td>duplostim-v*</td><td>Cache Storage</td><td>App files for offline play</td><td>Until update or deletion</td></tr></tbody></table></div>
+      </section><section class="legal-section">
+        <h3>Optional third-party services</h3>
+        <ul><li>Abacus (abacus.jasoncameron.dev): visit counter. It is contacted only if you accept the visit-counter category. The app does not send it your decks, progress or photos.</li><li>Google Identity and Google Drive: only when you press connect. Google may use session and account cookies during sign-in.</li><li>Google AdSense: if configured and you accept ads, Google may use cookies and identifiers to show ads and measure performance. Ads only load on transition screens.</li><li>GitHub Pages: the host may keep technical server logs, but DuploStim! does not install GitHub cookies.</li></ul><div class="legal-links"><a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener noreferrer">How Google uses cookies ↗</a><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads settings ↗</a></div>
+      </section><section class="legal-section">
+        <h3>How to change or withdraw your choice</h3>
+        <p>Open “Legal information” from the home footer and press “Change cookie preferences”. You can also clear site data in your browser settings.</p><p>Clearing site data deletes progress and decks stored on that device unless you have a Google Drive backup.</p>
+      </section><section class="legal-section">
+        <h3>Changes</h3>
+        <p>Last updated: 2026-12-09. If a new service or storage category is added, this policy will be updated and consent requested where required.</p>
+      </section>
+  </article></section>
+    </article>
+  </main>
+  <footer class="legal-footer">
+    <span>DuploStim! · estimprog · estimprog@gmail.com</span>
+    <span>https://github.io</span>
+  </footer>
+</body>
+</html>

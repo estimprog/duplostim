@@ -1,0 +1,40 @@
+{
+  "name": "duplostim",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DuploStim! - A joyful memory matching game for all ages, built as an offline-first PWA.",
+  "author": {
+    "name": "estimprog",
+    "email": "estimprog@gmail.com",
+    "url": "https://github.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/estimprog-del/duplostim.git"
+  },
+  "homepage": "https://estimprog-del.github.io/duplostim/",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "predev": "npm run legal",
+    "icons": "node scripts/generate-icons.mjs",
+    "legal": "node scripts/generate-legal-pages.mjs",
+    "prebuild": "npm run icons && npm run legal",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "audit:layout": "node scripts/audit-layout.mjs",
+    "audit:i18n": "node scripts/audit-i18n.mjs",
+    "audit:icons": "node scripts/audit-icons.mjs",
+    "audit:legal": "node scripts/audit-legal.mjs",
+    "test": "node --test tests/*.test.js",
+    "audit": "npm run audit:layout && npm run audit:i18n && npm run audit:icons && npm run audit:legal && npm test"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2"
+  }
+}

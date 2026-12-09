@@ -1,0 +1,298 @@
+.backup-screen {
+  gap: 2px;
+}
+
+.backup-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 3px 18px;
+  scrollbar-width: thin;
+}
+
+.backup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: clamp(8px, 1.4vw, 14px);
+  align-items: start;
+}
+
+.backup-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(7px, 1.2vh, 11px);
+  padding: clamp(11px, 1.9vh, 18px);
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: clamp(17px, 2.5vh, 25px);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: var(--shadow-sm);
+}
+
+.backup-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.backup-card-icon {
+  display: grid;
+  width: clamp(34px, 5.8vh, 44px);
+  height: clamp(34px, 5.8vh, 44px);
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--pink-soft);
+  color: var(--pink);
+  transform: rotate(-4deg);
+}
+
+.backup-card-icon-teal {
+  background: var(--teal-soft);
+  color: #1d7252;
+}
+
+.backup-card-head h2 {
+  font-size: clamp(16px, 2.3vh, 21px);
+}
+
+.backup-card-head p {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: clamp(10px, 1.4vh, 12px);
+  line-height: 1.4;
+}
+
+.backup-summary {
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--cream-deep);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.backup-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.check-row {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: rgba(53, 42, 61, 0.035);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--pink);
+}
+
+.check-row-highlight {
+  background: var(--yellow-soft);
+  color: #7a5600;
+}
+
+.backup-password-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.backup-password-fields .text-input {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.backup-warning {
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: #fff0dc;
+  color: #8a4b00;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.backup-action {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 1px;
+  font-size: 12px;
+}
+
+.backup-status {
+  min-height: 16px;
+  color: #1d7252;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.backup-status.is-error {
+  color: var(--red);
+}
+
+.backup-last {
+  color: var(--ink-faint);
+  font-size: 9px;
+}
+
+.backup-file-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1.5px dashed rgba(53, 42, 61, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.backup-file-info {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.backup-file-box .status-badge {
+  align-self: flex-start;
+}
+
+.backup-import-password {
+  padding-top: 2px;
+}
+
+.backup-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(53, 42, 61, 0.14);
+}
+
+.backup-preview h3 {
+  font-size: 14px;
+}
+
+.backup-preview-date,
+.backup-preview-summary {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.backup-preview-summary {
+  font-weight: 750;
+}
+
+.restore-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0;
+  padding: 0;
+  border: 0;
+}
+
+.restore-mode legend {
+  margin-bottom: 3px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 1.5px solid rgba(53, 42, 61, 0.09);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.58);
+  cursor: pointer;
+}
+
+.radio-card:has(input:checked) {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.radio-card-danger:has(input:checked) {
+  border-color: var(--red);
+  background: #ffe4e6;
+}
+
+.radio-card input {
+  margin: 2px 0 0;
+  accent-color: var(--pink);
+}
+
+.radio-card span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.radio-card strong {
+  font-size: 11px;
+}
+
+.radio-card small {
+  color: var(--ink-soft);
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.backup-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+  color: var(--ink-faint);
+  font-size: 9px;
+  text-align: center;
+}
+
+@media (max-height: 430px) {
+  .backup-card {
+    gap: 6px;
+    padding: 9px 11px;
+  }
+
+  .backup-card-head p {
+    font-size: 10px;
+  }
+
+  .check-row {
+    min-height: 29px;
+    padding: 4px 7px;
+  }
+
+  .backup-action {
+    min-height: 37px;
+  }
+
+  .backup-password-fields {
+    padding: 6px;
+  }
+}
