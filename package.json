@@ -11,9 +11,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/estimprog-del/duplostim.git"
+    "url": "git+https://github.com/estimprog/duplostim.git"
   },
-  "homepage": "https://estimprog-del.github.io/duplostim/",
+  "homepage": "https://estimprog.github.io/duplostim/",
   "license": "MIT",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
