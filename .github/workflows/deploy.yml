@@ -36,6 +36,8 @@ jobs:
           # Optional repository variables. Empty values keep the app in local mode.
           VITE_ADSENSE_CLIENT_ID: ${{ vars.VITE_ADSENSE_CLIENT_ID }}
           VITE_ADSENSE_SLOT_ID: ${{ vars.VITE_ADSENSE_SLOT_ID }}
+          VITE_ADSENSE_SLOT_ID_LEVELS: ${{ vars.VITE_ADSENSE_SLOT_ID_LEVELS }}
+          VITE_ADSENSE_SLOT_ID_COMPLETE: ${{ vars.VITE_ADSENSE_SLOT_ID_COMPLETE }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
 
       - name: Upload Pages artifact

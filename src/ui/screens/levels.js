@@ -23,6 +23,7 @@ export function renderLevels(ctx, root) {
       </div>
       <span class="progress-label">${percentage}%</span>
     </div>
+    ${adArea(ads, 'levels-ad', i18n.t('levels.ad'), { allowed: ctx.consent?.has('ads') })}
     <div class="levels-scroll">
       <div class="level-grid">
         ${LEVELS.map((level) => {
@@ -48,7 +49,6 @@ export function renderLevels(ctx, root) {
           </button>`;
         }).join('')}
       </div>
-      ${adArea(ads, 'levels-ad', i18n.t('levels.ad'), { allowed: ctx.consent?.has('ads') })}
     </div>
   </section>`;
 
@@ -61,7 +61,7 @@ export function renderLevels(ctx, root) {
   });
   requestAnimationFrame(() => {
     const adContainer = root.querySelector('#levels-ad');
-    if (adContainer && root.isConnected) ads.mount(adContainer);
+    if (adContainer && root.isConnected) ads.mount(adContainer, 'levels');
   });
   return () => {};
 }

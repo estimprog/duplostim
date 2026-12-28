@@ -392,7 +392,7 @@ export function renderGame(ctx, root, params = {}) {
       className: 'complete-modal',
       onMount: (dialog) => {
         const adContainer = dialog.querySelector('#complete-ad');
-        if (adContainer) ads.mount(adContainer);
+        if (adContainer) ads.mount(adContainer, 'complete');
       },
     });
   }

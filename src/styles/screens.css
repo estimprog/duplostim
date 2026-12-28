@@ -318,6 +318,12 @@
   gap: clamp(3px, 0.8vh, 7px);
 }
 
+/* Fixed strip under the progress bar (outside the scrolling tile grid). */
+.levels-screen > .ad-area {
+  flex: 0 0 auto;
+  margin: 2px auto 6px;
+}
+
 .levels-count {
   padding: 5px 11px;
   border-radius: 999px;
