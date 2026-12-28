@@ -9,17 +9,70 @@ export class AdsService {
   constructor() {
     this.clientId = looksReal(rawClientId) && rawClientId.startsWith('ca-') ? rawClientId : '';
     this.slotId = looksReal(rawSlotId) ? rawSlotId : '';
+    // Funding Choices identifies the publisher as pub-XXXX (client is ca-pub-XXXX).
+    this.publisherId = this.clientId ? this.clientId.replace(/^ca-/, '') : '';
     this.scriptPromise = null;
+    this.fcPromise = null;
   }
 
   get configured() {
     return Boolean(this.clientId && this.slotId);
   }
 
+  // Google's certified CMP (Funding Choices / Privacy & messaging). It only
+  // shows a message where the publisher has published one (EEA/UK/CH); a
+  // failure here must never block the game or the ad request.
+  loadFundingChoices() {
+    if (!this.configured || !this.publisherId) return Promise.resolve(false);
+    if (this.fcPromise) return this.fcPromise;
+    this.fcPromise = new Promise((resolve) => {
+      const signalGooglefcPresent = () => {
+        try {
+          if (!window.frames['googlefcPresent']) {
+            const iframe = document.createElement('iframe');
+            iframe.style = 'width: 0; height: 0; border: none; position: absolute; z-index: -99999; overflow: hidden;';
+            iframe.name = 'googlefcPresent';
+            document.body.appendChild(iframe);
+          }
+        } catch {
+          // The signal iframe is best-effort; Funding Choices still loads.
+        }
+      };
+      if (document.body) signalGooglefcPresent();
+      else window.addEventListener('DOMContentLoaded', signalGooglefcPresent, { once: true });
+
+      if (document.querySelector('script[data-duplostim-funding-choices]')) {
+        resolve(true);
+        return;
+      }
+      const script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.dataset.duplostimFundingChoices = 'true';
+      script.src = `https://fundingchoicesmessages.google.com/i/${encodeURIComponent(this.publisherId)}?ers=1`;
+      script.onload = () => resolve(true);
+      script.onerror = () => {
+        this.fcPromise = null;
+        resolve(false);
+      };
+      document.head.append(script);
+    });
+    return this.fcPromise;
+  }
+
+  showFundingChoicesRevocation() {
+    const fc = window.googlefc;
+    if (!fc?.callbackQueue || typeof fc.showRevocationMessage !== 'function') return false;
+    fc.callbackQueue.push(fc.showRevocationMessage);
+    return true;
+  }
+
   loadScript() {
     if (!this.configured) return Promise.reject(new Error('AdSense is not configured'));
     if (this.scriptPromise) return this.scriptPromise;
-    this.scriptPromise = new Promise((resolve, reject) => {
+    this.scriptPromise = (async () => {
+      await this.loadFundingChoices();
+      return new Promise((resolve, reject) => {
       window.adsbygoogle = window.adsbygoogle || [];
       const existing = document.querySelector('script[data-duplostim-adsense]');
       if (existing) {
@@ -33,8 +86,9 @@ export class AdsService {
       script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(this.clientId)}`;
       script.onload = () => resolve();
       script.onerror = () => reject(new Error('AdSense could not load'));
-      document.head.append(script);
-    });
+        document.head.append(script);
+      });
+    })();
     return this.scriptPromise;
   }
 

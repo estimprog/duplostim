@@ -19,7 +19,7 @@ export const LEGAL_DOCS = [
         {
           heading: 'Responsable del tratamiento',
           blocks: [
-            p('El responsable del tratamiento de los datos vinculados a DuploStim! es estimprog, desarrollador de la aplicación. Contacto: estimprog@gmail.com. Web: https://github.io.'),
+            p('El responsable del tratamiento de los datos vinculados a DuploStim! es estimprog, desarrollador de la aplicación. Contacto: estimprog@gmail.com. Web: https://estimprog.github.io/web-personal/.'),
             p('No hay cuentas de usuario propias, servidores de juego ni bases de datos de jugadores gestionadas por el desarrollador.'),
           ],
         },
@@ -110,7 +110,7 @@ export const LEGAL_DOCS = [
         {
           heading: 'Data controller',
           blocks: [
-            p('The controller for data linked to DuploStim! is estimprog, the app developer. Contact: estimprog@gmail.com. Website: https://github.io.'),
+            p('The controller for data linked to DuploStim! is estimprog, the app developer. Contact: estimprog@gmail.com. Website: https://estimprog.github.io/web-personal/.'),
             p('There are no developer-run player accounts, game servers or player databases.'),
           ],
         },
@@ -424,7 +424,7 @@ export const LEGAL_DOCS = [
         {
           heading: 'Titular y contacto',
           blocks: [
-            p('Titular del proyecto: estimprog, desarrollador independiente. Correo: estimprog@gmail.com. Web: https://github.io.'),
+            p('Titular del proyecto: estimprog, desarrollador independiente. Correo: estimprog@gmail.com. Web: https://estimprog.github.io/web-personal/.'),
           ],
         },
         {
@@ -468,7 +468,7 @@ export const LEGAL_DOCS = [
         {
           heading: 'Owner and contact',
           blocks: [
-            p('Project owner: estimprog, independent developer. Email: estimprog@gmail.com. Website: https://github.io.'),
+            p('Project owner: estimprog, independent developer. Email: estimprog@gmail.com. Website: https://estimprog.github.io/web-personal/.'),
           ],
         },
         {

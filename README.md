@@ -4,7 +4,7 @@ Juego de memoria para todas las edades con 30 niveles, seis colecciones de ilust
 
 - **Desarrollador:** estimprog
 - **Contacto:** [estimprog@gmail.com](mailto:estimprog@gmail.com)
-- **Web:** [https://github.io](https://github.io)
+- **Web:** [https://estimprog.github.io/web-personal/](https://estimprog.github.io/web-personal/)
 - **Repositorio:** [github.com/estimprog/duplostim](https://github.com/estimprog/duplostim)
 - **URL prevista en GitHub Pages:** [estimprog.github.io/duplostim](https://estimprog.github.io/duplostim/)
 
@@ -68,7 +68,7 @@ VITE_GOOGLE_CLIENT_ID=https://googleusercontent.com
 - **Google Drive:** usa un cliente OAuth 2.0 de tipo *Web application* de Google Cloud. Para este proyecto, añade `https://estimprog.github.io` a *Authorized JavaScript origins* (sin ruta ni `/duplostim/`) y, para desarrollo, `http://localhost:5173`. La app solicita únicamente el scope `https://www.googleapis.com/auth/drive.appdata`. En la pantalla de consentimiento puedes usar `https://estimprog.github.io/duplostim/` como inicio, `https://estimprog.github.io/duplostim/privacy.html` como política de privacidad y `https://estimprog.github.io/duplostim/terms.html` como términos. El flujo de token de GIS solo necesita el Client ID: no pongas ningún Client Secret en el frontend ni en el repositorio.
 - Puedes reutilizar el mismo Client ID de otra app del mismo proyecto de Google Cloud si añades este origen, pero el consentimiento mostrará el nombre del proyecto. Para una imagen más clara es recomendable crear un cliente OAuth específico llamado DuploStim!.
 - Si los valores faltan o siguen siendo placeholders, la app queda en **Modo local** y todo sigue funcionando sin errores.
-- Antes de mostrar AdSense en el EEE o Reino Unido, configura una **CMP certificada por Google** (por ejemplo, Funding Choices). El banner de consentimiento de la app controla la carga del script, pero no sustituye a la CMP certificada que exige Google.
+- **CMP de Google (EEE, Reino Unido y Suiza):** la app carga Funding Choices (la CMP certificada de Google, derivada del mismo ID de editor) justo antes de `adsbygoogle.js` y solo cuando el usuario ha aceptado anuncios en el banner propio. En AdSense (**Privacidad y mensajes → Reglamentos europeos**) hay que crear y publicar el mensaje para `estimprog.github.io` con la política de privacidad `https://estimprog.github.io/duplostim/privacy.html`, y activar «Maximizar cobertura del mensaje» como red de seguridad. Sin mensaje publicado, Funding Choices no muestra nada; en el EEE el usuario puede ver el mensaje de Google además del banner propio. Desde «Información legal» se puede revocar el consentimiento de Google con «Privacidad y cookies de Google».
 
 ## Copia de seguridad local
 

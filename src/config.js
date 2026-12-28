@@ -4,7 +4,7 @@ export const APP_CONFIG = {
   developer: {
     name: 'estimprog',
     email: 'estimprog@gmail.com',
-    website: 'https://github.io',
+    website: 'https://estimprog.github.io/web-personal/',
   },
   backup: {
     fileName: 'duplostim-backup.json',

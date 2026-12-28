@@ -221,6 +221,19 @@ export function openLegalPanel(ctx, initialId = 'privacy') {
     body,
     className: 'legal-modal',
     actions: [
+      ...(ctx.ads?.configured
+        ? [
+            {
+              label: i18n.t('legal.googlePrivacySettings'),
+              variant: 'secondary',
+              iconName: 'lock',
+              onClick: async () => {
+                await ctx.ads.loadFundingChoices();
+                ctx.ads.showFundingChoicesRevocation();
+              },
+            },
+          ]
+        : []),
       {
         label: i18n.t('legal.manageCookies'),
         variant: 'secondary',

@@ -81,7 +81,7 @@ for (const doc of LEGAL_DOCS) {
   </main>
   <footer class="legal-footer">
     <span>DuploStim! · estimprog · estimprog@gmail.com</span>
-    <span>https://github.io</span>
+    <span>https://estimprog.github.io/web-personal/</span>
   </footer>
 </body>
 </html>
